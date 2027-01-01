@@ -1,0 +1,769 @@
+/* ============================================================================
+ * Oakwood Boarding Institute — Modern Institutional Design System
+ * Palette: Deep Slate Navy (#0B192C) & Refined Antique Gold (#C5A059)
+ * ============================================================================ */
+
+:root {
+  --oak-navy: #0b192c;
+  --oak-navy-mid: #132946;
+  --oak-navy-deep: #07111e;
+  --oak-gold: #c5a059;
+  --oak-gold-hover: #d4b26e;
+  --oak-gold-soft: rgba(197, 160, 89, 0.12);
+  --oak-bg: #f6f8fb;
+  --oak-surface: #ffffff;
+  --oak-surface-subtle: #f1f4f9;
+  --oak-text: #0f172a;
+  --oak-text-secondary: #475569;
+  --oak-muted: #64748b;
+  --oak-border: rgba(15, 23, 42, 0.08);
+  --oak-border-strong: rgba(15, 23, 42, 0.14);
+  --oak-shadow-sm: 0 1px 3px rgba(11, 25, 44, 0.05), 0 1px 2px rgba(11, 25, 44, 0.03);
+  --oak-shadow: 0 8px 28px rgba(11, 25, 44, 0.06);
+  --oak-shadow-lg: 0 18px 42px rgba(11, 25, 44, 0.12);
+  --oak-radius: 14px;
+  --oak-radius-sm: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--oak-bg);
+  color: var(--oak-text);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.02em;
+  color: var(--oak-navy);
+}
+
+.display-font {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.main-content {
+  flex: 1;
+}
+
+/* ============================================================================
+ * Header & Navigation (Modern Sleek Translucent Bar)
+ * ============================================================================ */
+.site-header {
+  background: rgba(11, 25, 44, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.22);
+  box-shadow: 0 4px 20px rgba(7, 17, 30, 0.16);
+}
+
+.brand-title {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-tagline {
+  color: var(--oak-gold);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 500;
+  font-size: 0.88rem;
+  padding: 0.5rem 0.9rem !important;
+  border-radius: 8px;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #ffffff !important;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-nav .nav-link.active {
+  color: var(--oak-gold) !important;
+}
+
+.session-ribbon {
+  background-color: rgba(7, 17, 30, 0.72);
+  color: rgba(255, 255, 255, 0.85);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.8rem;
+}
+
+/* ============================================================================
+ * Buttons & Controls
+ * ============================================================================ */
+.btn {
+  border-radius: var(--oak-radius-sm);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: -0.005em;
+  transition: all 0.18s ease;
+}
+
+.btn-gold {
+  background-color: var(--oak-gold);
+  color: var(--oak-navy-deep);
+  border: 1px solid var(--oak-gold);
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  background-color: var(--oak-gold-hover);
+  color: var(--oak-navy-deep);
+  border-color: var(--oak-gold-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(197, 160, 89, 0.28);
+}
+
+.btn-navy {
+  background-color: var(--oak-navy);
+  color: #ffffff;
+  border: 1px solid var(--oak-navy);
+}
+
+.btn-navy:hover,
+.btn-navy:focus {
+  background-color: var(--oak-navy-mid);
+  color: #ffffff;
+  border-color: var(--oak-navy-mid);
+  transform: translateY(-1px);
+}
+
+.form-control,
+.form-select {
+  border-radius: var(--oak-radius-sm);
+  border: 1px solid var(--oak-border-strong);
+  padding: 0.62rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--oak-text);
+  background-color: #ffffff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--oak-navy);
+  box-shadow: 0 0 0 3px rgba(11, 25, 44, 0.1);
+}
+
+.form-label {
+  font-size: 0.82rem;
+  color: var(--oak-text-secondary);
+  font-weight: 600;
+  margin-bottom: 0.38rem;
+}
+
+/* ============================================================================
+ * Hero Carousel
+ * ============================================================================ */
+.hero-carousel .carousel-item {
+  height: 520px;
+  background-color: var(--oak-navy-deep);
+  position: relative;
+}
+
+.hero-carousel .carousel-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(7, 17, 30, 0.86) 0%, rgba(7, 17, 30, 0.52) 55%, rgba(7, 17, 30, 0.2) 100%);
+  pointer-events: none;
+}
+
+.hero-carousel .carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-carousel .carousel-caption {
+  z-index: 2;
+  bottom: 20%;
+  text-align: left;
+  max-width: 640px;
+  left: 8%;
+  right: auto;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--oak-gold);
+  background: rgba(197, 160, 89, 0.14);
+  border: 1px solid rgba(197, 160, 89, 0.36);
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.hero-carousel .carousel-caption h1,
+.hero-carousel .carousel-caption h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin-bottom: 0.85rem;
+}
+
+.hero-carousel .carousel-caption .lead {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.carousel-indicators [data-bs-target] {
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--oak-gold);
+  border: none;
+}
+
+/* ============================================================================
+ * Page Banner (Sub-pages & Dashboards)
+ * ============================================================================ */
+.page-banner {
+  background: linear-gradient(125deg, var(--oak-navy-deep) 0%, var(--oak-navy) 65%, var(--oak-navy-mid) 100%);
+  color: #ffffff;
+  padding: 2.75rem 0;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.28);
+  position: relative;
+}
+
+.page-banner h1 {
+  color: #ffffff;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.015em;
+}
+
+.page-banner p {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.94rem;
+}
+
+.section-heading {
+  position: relative;
+  display: inline-block;
+  color: var(--oak-navy);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  padding-bottom: 10px;
+  margin-bottom: 1.4rem;
+}
+
+.section-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 48px;
+  height: 3px;
+  background: var(--oak-gold);
+  border-radius: 2px;
+}
+
+/* ============================================================================
+ * Refined Cards, Alerts & Surface Components
+ * ============================================================================ */
+.portal-card {
+  background: var(--oak-surface);
+  border: 1px solid var(--oak-border);
+  border-radius: var(--oak-radius);
+  padding: 1.75rem;
+  box-shadow: var(--oak-shadow);
+}
+
+.room-card {
+  background: var(--oak-surface);
+  border: 1px solid var(--oak-border);
+  border-top: 3px solid var(--oak-navy);
+  border-radius: var(--oak-radius);
+  padding: 22px;
+  margin: 4px 0;
+  box-shadow: var(--oak-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
+  height: 100%;
+}
+
+.room-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--oak-shadow);
+  border-top-color: var(--oak-gold);
+}
+
+.room-card h5 {
+  color: var(--oak-navy);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.hostel-list-item {
+  background: var(--oak-surface);
+  border: 1px solid var(--oak-border);
+  border-left: 3px solid var(--oak-gold);
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem;
+  box-shadow: var(--oak-shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.hostel-list-item:hover {
+  transform: translateX(3px);
+  box-shadow: var(--oak-shadow);
+}
+
+.notice-card {
+  background: var(--oak-surface);
+  border: 1px solid var(--oak-border);
+  border-left: 3px solid var(--oak-navy);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--oak-shadow-sm);
+  transition: border-left-color 0.18s ease;
+}
+
+.notice-card:hover {
+  border-left-color: var(--oak-gold);
+}
+
+.alert-modern {
+  background: var(--oak-surface);
+  border: 1px solid var(--oak-border);
+  border-left: 4px solid var(--oak-gold);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--oak-shadow-sm);
+  color: var(--oak-text);
+}
+
+.alert-modern.danger-accent {
+  border-left-color: #b91c1c;
+}
+
+/* KPI Metric Cards */
+.stat-card {
+  background: var(--oak-surface);
+  border: 1px solid var(--oak-border);
+  border-radius: var(--oak-radius);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--oak-shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  height: 100%;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--oak-shadow);
+}
+
+.stat-card.gold-border {
+  border-top: 2px solid var(--oak-gold);
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--oak-navy);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.stat-value.currency {
+  font-size: 1.45rem;
+}
+
+/* Soft Tinted Badges */
+.badge-soft-navy {
+  background: rgba(11, 25, 44, 0.08);
+  color: var(--oak-navy);
+  font-weight: 600;
+}
+
+.badge-soft-gold {
+  background: rgba(197, 160, 89, 0.18);
+  color: #7c5c19;
+  font-weight: 600;
+}
+
+.badge-soft-success {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+  font-weight: 600;
+}
+
+.badge-soft-danger {
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+/* Flexbox Facility Cards */
+.facility-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: space-between;
+}
+
+.facility-card {
+  flex: 1 1 calc(33.333% - 1rem);
+  min-width: 260px;
+  background: var(--oak-surface);
+  border: 1px solid var(--oak-border);
+  border-radius: var(--oak-radius);
+  padding: 1.65rem;
+  box-shadow: var(--oak-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.facility-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--oak-shadow);
+  border-color: rgba(197, 160, 89, 0.45);
+}
+
+.facility-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--oak-gold-soft);
+  color: var(--oak-navy);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1.1rem;
+}
+
+/* Weekly Mess Menu 7-Column CSS Grid */
+.mess-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.9rem;
+}
+
+.mess-day-card {
+  background: var(--oak-surface);
+  border: 1px solid var(--oak-border);
+  border-top: 3px solid var(--oak-navy);
+  border-radius: 12px;
+  padding: 1.05rem 0.9rem;
+  box-shadow: var(--oak-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mess-day-card.today-highlight {
+  border-top-color: var(--oak-gold);
+  background: #fffdf7;
+  box-shadow: 0 8px 22px rgba(197, 160, 89, 0.14);
+}
+
+.mess-day-card h6 {
+  color: var(--oak-navy);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.15rem;
+  border-bottom: 1px solid var(--oak-border);
+  padding-bottom: 0.45rem;
+}
+
+.mess-meal-label {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #8e6c24;
+  letter-spacing: 0.06em;
+}
+
+.mess-meal-value {
+  font-size: 0.81rem;
+  color: var(--oak-text-secondary);
+  line-height: 1.4;
+}
+
+@media (max-width: 1199.98px) {
+  .mess-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .mess-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-carousel .carousel-item {
+    height: 400px;
+  }
+
+  .hero-carousel .carousel-caption {
+    bottom: 14%;
+    left: 6%;
+    right: 6%;
+  }
+
+  .facility-card {
+    flex: 1 1 100%;
+  }
+}
+
+/* Tables */
+.table-oakwood thead th {
+  background-color: var(--oak-navy);
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: none;
+  padding: 0.72rem 0.85rem;
+  white-space: nowrap;
+}
+
+.table-oakwood tbody td {
+  padding: 0.72rem 0.85rem;
+  border-color: var(--oak-border);
+  font-size: 0.86rem;
+}
+
+.table thead th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--oak-muted);
+  font-weight: 700;
+}
+
+.table-oakwood thead th {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Modern Action / Role Tiles */
+.role-tile {
+  background: var(--oak-surface);
+  border: 1px solid var(--oak-border);
+  border-radius: var(--oak-radius);
+  padding: 1.85rem;
+  box-shadow: var(--oak-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.role-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--oak-shadow);
+  border-color: rgba(197, 160, 89, 0.45);
+}
+
+.role-tile-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(11, 25, 44, 0.06);
+  color: var(--oak-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  margin-bottom: 1.15rem;
+}
+
+/* Login Split Shell */
+.login-shell {
+  background: var(--oak-surface);
+  border: 1px solid var(--oak-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--oak-shadow-lg);
+}
+
+.login-aside {
+  background: linear-gradient(155deg, var(--oak-navy-deep) 0%, var(--oak-navy) 65%, var(--oak-navy-mid) 100%);
+  color: #ffffff;
+  padding: 2.5rem;
+  height: 100%;
+}
+
+/* ============================================================================
+ * Compact Admin / Faculty Sidebar Layout
+ * ============================================================================ */
+.portal-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.portal-layout-aside {
+  flex: 0 0 240px;
+  width: 240px;
+}
+
+.portal-layout-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.portal-sidebar {
+  background: var(--oak-surface);
+  border: 1px solid var(--oak-border);
+  border-radius: var(--oak-radius);
+  padding: 0.85rem;
+  box-shadow: var(--oak-shadow-sm);
+  position: sticky;
+  top: 86px;
+}
+
+.portal-sidebar-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--oak-muted);
+  padding: 0.25rem 0.7rem 0.6rem;
+  border-bottom: 1px solid var(--oak-border);
+  margin-bottom: 0.5rem;
+}
+
+.portal-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.portal-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.58rem 0.8rem;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--oak-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.portal-sidebar-link i {
+  font-size: 1rem;
+  flex-shrink: 0;
+  color: var(--oak-muted);
+  transition: color 0.15s ease;
+}
+
+.portal-sidebar-link:hover {
+  background: var(--oak-surface-subtle);
+  color: var(--oak-navy);
+}
+
+.portal-sidebar-link:hover i {
+  color: var(--oak-navy);
+}
+
+.portal-sidebar-link.active {
+  background: var(--oak-navy);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.portal-sidebar-link.active i {
+  color: var(--oak-gold);
+}
+
+@media (max-width: 991.98px) {
+  .portal-layout {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .portal-layout-aside {
+    flex: none;
+    width: 100%;
+  }
+
+  .portal-layout-main {
+    width: 100%;
+  }
+
+  .portal-sidebar {
+    position: static;
+    padding: 0.5rem;
+  }
+
+  .portal-sidebar-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0.35rem;
+    padding-bottom: 2px;
+  }
+
+  .portal-sidebar-link {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Footer */
+.site-footer {
+  background: var(--oak-navy-deep);
+  color: #ffffff;
+  border-top: 1px solid rgba(197, 160, 89, 0.28);
+}
+
+.footer-links li {
+  margin-bottom: 0.45rem;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.68);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.footer-links a:hover {
+  color: var(--oak-gold);
+}
+
+@media print {
+  .site-header, .site-footer, .no-print {
+    display: none !important;
+  }
+}
