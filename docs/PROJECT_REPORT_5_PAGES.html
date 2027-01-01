@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5-Page Project Report — Oakwood Boarding Institute Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b192c;
+      --navy-mid: #132946;
+      --gold: #c5a059;
+      --gold-soft: #faf5ea;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 0;
+      background: #e5e9f0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--text);
+      font-size: 10.5pt;
+      line-height: 1.5;
+    }
+    .print-bar {
+      width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 9.5pt;
+    }
+    .print-bar button {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 18px;
+      background: #ffffff;
+      padding: 18mm 18mm 16mm;
+      box-shadow: 0 10px 30px rgba(11, 25, 44, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+    }
+    .page:last-of-type { page-break-after: auto; }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      font-size: 8.5pt;
+      color: var(--muted);
+    }
+    .page-header strong { color: var(--navy); }
+    .page-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: var(--muted);
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; color: var(--navy); margin-top: 0; }
+    h2.sec-title {
+      font-size: 16pt;
+      border-left: 4px solid var(--gold);
+      padding-left: 10px;
+      margin: 14px 0 10px;
+    }
+    h3 { font-size: 12pt; margin: 12px 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .cover-band {
+      background: linear-gradient(135deg, #07111e, #0b192c 65%, #163259);
+      color: #fff;
+      padding: 26px 28px;
+      border-radius: 12px;
+      border-bottom: 4px solid var(--gold);
+      margin-bottom: 18px;
+    }
+    .cover-band h1 { color: #fff; font-size: 24pt; margin: 8px 0 6px; line-height: 1.15; }
+    .cover-eyebrow {
+      font-size: 8pt;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 9pt;
+      margin-bottom: 16px;
+    }
+    .meta-grid a { color: #0b4a8b; word-break: break-all; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.6pt;
+      margin: 8px 0 12px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--navy); color: #fff; font-weight: 600; font-size: 8pt; text-transform: uppercase; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .shot-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .shot-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
+    .shot-card .cap { padding: 8px 10px; font-size: 8.2pt; }
+    .shot-card .cap strong { display: block; color: var(--navy); margin-bottom: 2px; }
+    .shot-slot {
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      background: repeating-linear-gradient(45deg, #f8fafc, #f8fafc 10px, #f1f5f9 10px, #f1f5f9 20px);
+      color: #475569;
+      font-size: 8pt;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(11, 25, 44, 0.08);
+      color: var(--navy);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 7.6pt;
+      font-weight: 600;
+    }
+    .checklist { list-style: none; padding: 0; margin: 8px 0; }
+    .checklist li {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 9pt;
+      background: #f8fafc;
+    }
+    .check-box { color: #15803d; font-weight: 700; margin-right: 6px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-bar { display: none; }
+      .page { box-shadow: none; margin: 0; width: 210mm; height: 297mm; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="print-bar">
+  <span><strong>Oakwood Boarding Institute</strong> &mdash; 5-Page Project Report (Print Ready A4)</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page">
+  <div class="cover-band">
+    <div class="cover-eyebrow">Government College Women University, Faisalabad &bull; BS IT 5th Semester</div>
+    <h1>Oakwood Boarding Institute Management System</h1>
+    <p style="margin:0;color:rgba(255,255,255,0.82);font-size:10.5pt;">Web Technologies (Project-Based Lab Manual) &bull; Instructor: <strong>Malaika Faryad</strong></p>
+  </div>
+
+  <div class="meta-grid">
+    <div><strong>Student Name:</strong> [Enter Student Name]</div>
+    <div><strong>Roll Number:</strong> [Enter Roll Number]</div>
+    <div><strong>Live Website:</strong> <a href="https://oakwood-boarding.infinityfree.me/" target="_blank">https://oakwood-boarding.infinityfree.me/</a></div>
+    <div><strong>GitHub Repo:</strong> <a href="https://github.com/fahadfullstack-ui/oakwood_boarding" target="_blank">github.com/fahadfullstack-ui/oakwood_boarding</a></div>
+    <div><strong>Database File:</strong> <code>oakwood_boarding.sql</code> (11 Tables)</div>
+    <div><strong>Submission:</strong> Before Practical Exams</div>
+  </div>
+
+  <h2 class="sec-title">1. Introduction</h2>
+  <p><strong>Oakwood Boarding Institute</strong> is a residential boarding school located in the serene hills of <strong>Murree, Pakistan</strong>, hosting over <strong>500+ students</strong> living on campus. Because students reside on campus while their families live in distant cities, managing admissions, hostel room allocations, daily mess menus, homework submissions, fees, and attendance through manual paper registers creates significant delays and communication gaps.</p>
+  <p>The <strong>Oakwood Boarding Institute Management System</strong> is a unified, modern, responsive web portal designed to digitize campus operations and connect all four primary stakeholders in real time:</p>
+
+  <table>
+    <thead>
+      <tr><th>Stakeholder</th><th>Key Portal Capabilities</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Wardens (Admin)</strong></td><td>Manage hostels &amp; rooms with automatic capacity checks (<em>Room Full</em> guard), add/remove teachers &amp; staff, mark attendance, publish live notices, view &amp; manage student records.</td></tr>
+      <tr><td><strong>Teachers (Faculty)</strong></td><td>Publish PDF homework assignments (&lt; 2MB), review and download student-submitted coursework, and mark daily attendance.</td></tr>
+      <tr><td><strong>Students</strong></td><td>View daily class timetable, download homework PDFs, submit completed assignments online, and monitor fee status and room allocation.</td></tr>
+      <tr><td><strong>Parents</strong></td><td>Log in securely from home to check their child&rsquo;s live attendance and due fee challans with zero page reloads (AJAX Fetch API).</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Project Objectives</h3>
+  <ul style="margin:6px 0 0;padding-left:18px;">
+    <li>Replace paper-based hostel allocation with a relational MySQL database and capacity-checked CRUD panel.</li>
+    <li>Provide a transparent remote Parent Portal with live JSON/AJAX updates for attendance and fees.</li>
+    <li>Enable secure PDF homework distribution and submission with strict file-type and size validation.</li>
+    <li>Ensure industry-standard web security using Prepared Statements, XSS escaping, and bcrypt password hashing.</li>
+    <li>Deliver a polished, mobile-responsive interface built with Bootstrap 5, CSS Grid, Flexbox, and modern typography.</li>
+  </ul>
+
+  <div class="page-footer">
+    <span>Oakwood Boarding Institute &bull; Project Report</span>
+    <span>Page 1 of 5</span>
+  </div>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<section class="page">
+  <div class="page-header">
+    <strong>2. System Architecture &amp; ER Diagram</strong>
+    <span>Database: oakwood_boarding</span>
+  </div>
+
+  <p>The database is fully normalized around <strong>11 relational InnoDB tables</strong> linked through proper <code>FOREIGN KEY</code> constraints with <code>ON DELETE CASCADE</code> integrity. Below is the complete Entity-Relationship (ER) diagram:</p>
+
+  <!-- Crisp Vector SVG ER Diagram -->
+  <div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:#fafbfd;margin:8px 0 12px;">
+    <svg viewBox="0 0 760 360" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Plus Jakarta Sans',sans-serif;">
+      <!-- Connector Lines -->
+      <g stroke="#64748b" stroke-width="1.5" fill="none">
+        <path d="M160 55 L220 55"/>
+        <path d="M350 185 L430 65"/>
+        <path d="M350 185 L430 145"/>
+        <path d="M350 185 L430 225"/>
+        <path d="M350 185 L430 305"/>
+        <path d="M580 305 L630 225"/>
+        <path d="M630 110 L630 180"/>
+      </g>
+      <!-- Labels -->
+      <g font-size="9" fill="#0b192c" font-weight="700">
+        <text x="172" y="49">1 : N</text>
+        <text x="368" y="118">1 : N</text>
+        <text x="374" y="160">1 : N</text>
+        <text x="374" y="210">1 : N</text>
+        <text x="366" y="268">1 : N</text>
+        <text x="588" y="275">N : 1</text>
+        <text x="638" y="150">1 : N</text>
+      </g>
+
+      <!-- HOSTELS -->
+      <rect x="18" y="20" width="142" height="72" rx="6" fill="#fff" stroke="#0b192c" stroke-width="1.5"/>
+      <rect x="18" y="20" width="142" height="22" rx="6" fill="#0b192c"/>
+      <text x="89" y="35" text-anchor="middle" fill="#c5a059" font-size="10" font-weight="700">HOSTELS</text>
+      <text x="26" y="56" font-size="8.5" fill="#0f172a">PK id</text>
+      <text x="26" y="69" font-size="8.5" fill="#334155">UK hostel_name</text>
+      <text x="26" y="82" font-size="8.5" fill="#334155">warden_name, desc</text>
+
+      <!-- ROOMS -->
+      <rect x="220" y="15" width="142" height="84" rx="6" fill="#fff" stroke="#0b192c" stroke-width="1.5"/>
+      <rect x="220" y="15" width="142" height="22" rx="6" fill="#0b192c"/>
+      <text x="291" y="30" text-anchor="middle" fill="#c5a059" font-size="10" font-weight="700">ROOMS</text>
+      <text x="228" y="51" font-size="8.5" fill="#0f172a">PK id  |  FK hostel_id</text>
+      <text x="228" y="64" font-size="8.5" fill="#334155">UK room_no</text>
+      <text x="228" y="77" font-size="8.5" fill="#334155">capacity, occupied</text>
+      <text x="228" y="90" font-size="8.5" fill="#334155">facilities</text>
+
+      <!-- STUDENTS (Central) -->
+      <rect x="190" y="130" width="160" height="122" rx="6" fill="#fffdf7" stroke="#c5a059" stroke-width="2"/>
+      <rect x="190" y="130" width="160" height="24" rx="6" fill="#0b192c"/>
+      <text x="270" y="146" text-anchor="middle" fill="#c5a059" font-size="10.5" font-weight="700">STUDENTS</text>
+      <text x="198" y="168" font-size="8.5" fill="#0f172a">PK id  |  UK roll_no</text>
+      <text x="198" y="181" font-size="8.5" fill="#334155">name, age, class</text>
+      <text x="198" y="194" font-size="8.5" fill="#334155">previous_school</text>
+      <text x="198" y="207" font-size="8.5" fill="#334155">hostel_no, room_no</text>
+      <text x="198" y="220" font-size="8.5" fill="#334155">medical_history</text>
+      <text x="198" y="233" font-size="8.5" fill="#334155">parent_email, pass_hash</text>
+
+      <!-- PARENTS -->
+      <rect x="430" y="20" width="150" height="72" rx="6" fill="#fff" stroke="#0b192c" stroke-width="1.5"/>
+      <rect x="430" y="20" width="150" height="22" rx="6" fill="#0b192c"/>
+      <text x="505" y="35" text-anchor="middle" fill="#c5a059" font-size="10" font-weight="700">PARENTS</text>
+      <text x="438" y="56" font-size="8.5" fill="#0f172a">PK id  |  FK student_id</text>
+      <text x="438" y="69" font-size="8.5" fill="#334155">parent_name, UK email</text>
+      <text x="438" y="82" font-size="8.5" fill="#334155">phone, password_hash</text>
+
+      <!-- FEES -->
+      <rect x="430" y="106" width="150" height="72" rx="6" fill="#fff" stroke="#0b192c" stroke-width="1.5"/>
+      <rect x="430" y="106" width="150" height="22" rx="6" fill="#0b192c"/>
+      <text x="505" y="121" text-anchor="middle" fill="#c5a059" font-size="10" font-weight="700">FEES</text>
+      <text x="438" y="142" font-size="8.5" fill="#0f172a">PK id  |  FK student_id</text>
+      <text x="438" y="155" font-size="8.5" fill="#334155">month, amount</text>
+      <text x="438" y="168" font-size="8.5" fill="#334155">due_date, status</text>
+
+      <!-- ATTENDANCE -->
+      <rect x="430" y="192" width="150" height="64" rx="6" fill="#fff" stroke="#0b192c" stroke-width="1.5"/>
+      <rect x="430" y="192" width="150" height="22" rx="6" fill="#0b192c"/>
+      <text x="505" y="207" text-anchor="middle" fill="#c5a059" font-size="10" font-weight="700">ATTENDANCE</text>
+      <text x="438" y="228" font-size="8.5" fill="#0f172a">PK id  |  FK student_id</text>
+      <text x="438" y="241" font-size="8.5" fill="#334155">attendance_date, status</text>
+
+      <!-- SUBMISSIONS -->
+      <rect x="430" y="270" width="150" height="72" rx="6" fill="#fff" stroke="#0b192c" stroke-width="1.5"/>
+      <rect x="430" y="270" width="150" height="22" rx="6" fill="#0b192c"/>
+      <text x="505" y="285" text-anchor="middle" fill="#c5a059" font-size="10" font-weight="700">SUBMISSIONS</text>
+      <text x="438" y="306" font-size="8.5" fill="#0f172a">PK id  |  FK homework_id</text>
+      <text x="438" y="319" font-size="8.5" fill="#334155">FK student_id, file_path</text>
+      <text x="438" y="332" font-size="8.5" fill="#334155">remarks, submitted_at</text>
+
+      <!-- STAFF_USERS -->
+      <rect x="605" y="20" width="140" height="90" rx="6" fill="#fff" stroke="#0b192c" stroke-width="1.5"/>
+      <rect x="605" y="20" width="140" height="22" rx="6" fill="#0b192c"/>
+      <text x="675" y="35" text-anchor="middle" fill="#c5a059" font-size="10" font-weight="700">STAFF_USERS</text>
+      <text x="613" y="56" font-size="8.5" fill="#0f172a">PK id  |  UK email</text>
+      <text x="613" y="69" font-size="8.5" fill="#334155">name, role</text>
+      <text x="613" y="82" font-size="8.5" fill="#334155">department</text>
+      <text x="613" y="95" font-size="8.5" fill="#334155">password_hash</text>
+
+      <!-- HOMEWORK -->
+      <rect x="605" y="180" width="140" height="84" rx="6" fill="#fff" stroke="#0b192c" stroke-width="1.5"/>
+      <rect x="605" y="180" width="140" height="22" rx="6" fill="#0b192c"/>
+      <text x="675" y="195" text-anchor="middle" fill="#c5a059" font-size="10" font-weight="700">HOMEWORK</text>
+      <text x="613" y="216" font-size="8.5" fill="#0f172a">PK id  |  FK uploaded_by</text>
+      <text x="613" y="229" font-size="8.5" fill="#334155">title, subject, class</text>
+      <text x="613" y="242" font-size="8.5" fill="#334155">due_date, file_path</text>
+
+      <!-- MESS_MENU & NOTICES -->
+      <rect x="18" y="150" width="142" height="66" rx="6" fill="#fff" stroke="#0b192c" stroke-width="1.5"/>
+      <rect x="18" y="150" width="142" height="22" rx="6" fill="#132946"/>
+      <text x="89" y="165" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">MESS_MENU</text>
+      <text x="26" y="186" font-size="8.5" fill="#0f172a">PK id  |  UK day</text>
+      <text x="26" y="199" font-size="8.5" fill="#334155">breakfast, lunch, dinner</text>
+
+      <rect x="18" y="242" width="142" height="66" rx="6" fill="#fff" stroke="#0b192c" stroke-width="1.5"/>
+      <rect x="18" y="242" width="142" height="22" rx="6" fill="#132946"/>
+      <text x="89" y="257" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">NOTICES</text>
+      <text x="26" y="278" font-size="8.5" fill="#0f172a">PK id  |  category</text>
+      <text x="26" y="291" font-size="8.5" fill="#334155">title, message, created</text>
+    </svg>
+  </div>
+
+  <h3>Database Tables Summary</h3>
+  <table>
+    <thead>
+      <tr><th>Table Name</th><th>Purpose</th><th>Key Constraints</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>hostels</code></td><td>Stores 3 residential wings (Hostel A, B, C) &amp; wardens.</td><td><code>UNIQUE(hostel_name)</code></td></tr>
+      <tr><td><code>rooms</code></td><td>Tracks room capacity, occupied count &amp; facilities.</td><td><code>FK hostel_id &rarr; hostels(id)</code></td></tr>
+      <tr><td><code>staff_users</code></td><td>Warden &amp; Teacher accounts with bcrypt password hashes.</td><td><code>UNIQUE(email)</code>, ENUM role</td></tr>
+      <tr><td><code>students</code></td><td>Central entity for enrolled boarding students.</td><td><code>UNIQUE(roll_no)</code></td></tr>
+      <tr><td><code>parents</code></td><td>Parent portal accounts linked to their child.</td><td><code>FK student_id &rarr; students(id)</code></td></tr>
+      <tr><td><code>fees</code></td><td>Monthly fee challans, amounts, due dates &amp; status.</td><td><code>FK student_id &rarr; students(id)</code></td></tr>
+      <tr><td><code>attendance</code></td><td>Daily Present / Absent / Leave tracking.</td><td><code>UNIQUE(student_id, date)</code></td></tr>
+      <tr><td><code>mess_menu</code></td><td>7-day Breakfast, Lunch &amp; Dinner schedule.</td><td><code>UNIQUE(day)</code></td></tr>
+      <tr><td><code>homework</code></td><td>Teacher-uploaded PDF assignments (&lt; 2MB).</td><td><code>FK uploaded_by &rarr; staff_users(id)</code></td></tr>
+      <tr><td><code>submissions</code></td><td>Student PDF solutions stored in <code>/homework_submissions/</code>.</td><td><code>FK homework_id, student_id</code></td></tr>
+      <tr><td><code>notices</code></td><td>Live Hostel / Mess / Academic / Fees announcements.</td><td>ENUM category</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer">
+    <span>Oakwood Boarding Institute &bull; Project Report</span>
+    <span>Page 2 of 5</span>
+  </div>
+</section>
+
+<!-- ============================== PAGE 3 ============================== -->
+<section class="page">
+  <div class="page-header">
+    <strong>3. Tools, Technologies &amp; Security Implementation</strong>
+    <span>Full-Stack Architecture</span>
+  </div>
+
+  <h2 class="sec-title">Tools &amp; Technologies Used</h2>
+  <table>
+    <thead>
+      <tr><th>Layer / Category</th><th>Tool / Technology</th><th>Role in Project</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Frontend Markup</strong></td><td>HTML5 (Semantic Tags)</td><td>Structured portal pages using <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>, forms, video &amp; map iframe.</td></tr>
+      <tr><td><strong>Styling &amp; Layout</strong></td><td>CSS3, Flexbox, Grid, Bootstrap 5</td><td>Custom Deep Navy (<code>#0B192C</code>) &amp; Gold (<code>#C5A059</code>) editorial theme, 7-column responsive mess grid, compact admin sidebar.</td></tr>
+      <tr><td><strong>Interactivity</strong></td><td>JavaScript (ES6+), Fetch API, LocalStorage</td><td>Live room availability check, 200-char counter, <code>Date()</code> mess check, Roll No validation, Fees Calculator, AJAX loaders.</td></tr>
+      <tr><td><strong>Backend</strong></td><td>PHP 8.2 (MySQLi, Sessions)</td><td>Form processing, CRUD operations, role-based authentication, PDF upload validation, REST JSON APIs.</td></tr>
+      <tr><td><strong>Database</strong></td><td>MySQL / MariaDB (InnoDB)</td><td>Normalized <code>oakwood_boarding</code> relational schema with 11 tables and foreign keys.</td></tr>
+      <tr><td><strong>Environment</strong></td><td>WAMP / XAMPP &amp; VS Code</td><td>Local Apache/MySQL development, testing, and debugging in Google Chrome.</td></tr>
+      <tr><td><strong>Hosting &amp; VCS</strong></td><td>InfinityFree &amp; GitHub</td><td>Live public PHP+MySQL hosting and Git version control repository.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-title">Security Measures Implemented (Labs 15 &amp; 16)</h2>
+  <table>
+    <thead>
+      <tr><th>Threat / Area</th><th>Protection Applied</th><th>File Location</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>SQL Injection</strong></td><td>All database queries involving user input use MySQLi <strong>Prepared Statements</strong> (<code>$conn-&gt;prepare()</code> + <code>bind_param()</code>).</td><td><code>admission.php</code>, <code>login.php</code>, <code>admin/*</code>, <code>api/*</code></td></tr>
+      <tr><td><strong>Cross-Site Scripting (XSS)</strong></td><td>Central <code>e()</code> helper wraps <code>htmlspecialchars(..., ENT_QUOTES, 'UTF-8')</code> around all rendered database and form values.</td><td><code>includes/db.php</code> &amp; all views</td></tr>
+      <tr><td><strong>Password Storage</strong></td><td>All Student, Parent, Teacher &amp; Warden passwords are encrypted with <strong>bcrypt</strong> (<code>password_hash()</code>) and checked via <code>password_verify()</code>.</td><td><code>oakwood_boarding.sql</code>, <code>login.php</code>, <code>admin/staff.php</code></td></tr>
+      <tr><td><strong>Session Hijacking / Access</strong></td><td><code>session_regenerate_id(true)</code> on login, strict role guard <code>require_login([...])</code>, and cookie-clearing <code>session_destroy()</code> logout.</td><td><code>includes/auth_check.php</code>, <code>logout.php</code></td></tr>
+      <tr><td><strong>Unsafe File Uploads</strong></td><td>Validates <code>.pdf</code> extension only, enforces <code>&lt; 2MB</code> size limit, and sanitizes filenames before storing in dedicated folders.</td><td><code>teacher/upload.php</code>, <code>student/submit.php</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-title">REST &amp; AJAX JSON Endpoints</h2>
+  <table>
+    <thead>
+      <tr><th>Endpoint</th><th>Method</th><th>Response Data</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>/api/get_notices.php</code></td><td><span class="pill">GET</span></td><td>Latest Hostel, Mess, Academic &amp; Fees notices for Home Page.</td></tr>
+      <tr><td><code>/api/get_fees.php?student_id=1</code></td><td><span class="pill">GET</span></td><td>Monthly fee challans and calculated <code>total_due</code> balance.</td></tr>
+      <tr><td><code>/api/get_mess.php?day=Monday</code></td><td><span class="pill">GET</span></td><td>Breakfast, Lunch &amp; Dinner menu for the selected weekday.</td></tr>
+      <tr><td><code>/api/get_attendance.php?student_id=1</code></td><td><span class="pill">GET</span></td><td>Attendance summary counts and last 15 daily records.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer">
+    <span>Oakwood Boarding Institute &bull; Project Report</span>
+    <span>Page 3 of 5</span>
+  </div>
+</section>
+
+<!-- ============================== PAGE 4 ============================== -->
+<section class="page">
+  <div class="page-header">
+    <strong>4. Key Modules &amp; Portal Screenshots</strong>
+    <span>Live URL: oakwood-boarding.infinityfree.me</span>
+  </div>
+
+  <p>The live deployed portal delivers a cohesive, executive institutional interface across public pages and authenticated role dashboards. Below are the four required core modules:</p>
+
+  <div class="shot-grid">
+    <div class="shot-card">
+      <img src="screenshots/home.png" alt="Oakwood Home Portal">
+      <div class="cap">
+        <strong>1. Home Portal &amp; Campus Overview</strong>
+        Live Hero Carousel, Hostel wings, featured room cards with real-time occupancy badges, and Warden CRUD Room Manager (<code>/admin/rooms.php</code>).
+      </div>
+    </div>
+    <div class="shot-card">
+      <img src="screenshots/mess_desktop.png" alt="Weekly Mess Menu">
+      <div class="cap">
+        <strong>2. Weekly Mess Menu (Grid + AJAX)</strong>
+        7-column CSS Grid (collapses to 1 column on mobile), JavaScript <code>Date()</code> quick check, and instant AJAX day selector powered by <code>api/get_mess.php</code>.
+      </div>
+    </div>
+    <div class="shot-card">
+      <img src="screenshots/login.png" alt="Unified Portal Login">
+      <div class="cap">
+        <strong>3. Unified Portal Login &amp; Dashboards</strong>
+        Secure session-based authentication routing Wardens, Teachers, Students, and Parents to dedicated role dashboards (live AJAX attendance &amp; fees).
+      </div>
+    </div>
+    <div class="shot-card">
+      <img src="screenshots/admission.png" alt="Admission Form & Fees Calculator">
+      <div class="cap">
+        <strong>4. Fees Tracking &amp; Admission Portal</strong>
+        Dynamic Fees Calculator (Tuition + Hostel + Mess), Roll No validation, browser LocalStorage draft table, and direct MySQL insertion.
+      </div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:16px;">Additional Integrated Modules</h3>
+  <table>
+    <thead>
+      <tr><th>Module</th><th>URL Path</th><th>Functionality</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Warden Overview &amp; Sidebar</strong></td><td><code>/admin/index.php</code></td><td>Compact left sidebar with live KPI cards (Students, Rooms, Submissions, Pending Fees).</td></tr>
+      <tr><td><strong>Staff &amp; Teachers Manager</strong></td><td><code>/admin/staff.php</code></td><td>Add/remove Teacher &amp; Warden accounts with bcrypt encryption and self-delete protection.</td></tr>
+      <tr><td><strong>Campus Notices Manager</strong></td><td><code>/admin/notices.php</code></td><td>Publish official Hostel/Mess/Academic/Fees announcements directly to the Home Page.</td></tr>
+      <tr><td><strong>Attendance Register</strong></td><td><code>/admin/attendance.php</code></td><td>Record daily attendance reflected instantly in the Parent Portal.</td></tr>
+      <tr><td><strong>Homework Upload &amp; Submissions</strong></td><td><code>/teacher/upload.php</code></td><td>Teachers upload PDFs and inspect/download every student submission in one table.</td></tr>
+      <tr><td><strong>Student Homework Portal</strong></td><td><code>/student/submit.php</code></td><td>Students view assigned homework PDFs and upload solutions (&lt; 2MB PDF).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer">
+    <span>Oakwood Boarding Institute &bull; Project Report</span>
+    <span>Page 4 of 5</span>
+  </div>
+</section>
+
+<!-- ============================== PAGE 5 ============================== -->
+<section class="page">
+  <div class="page-header">
+    <strong>5. Future Improvements &amp; Final Submission Checklist</strong>
+    <span>Conclusion &amp; Roadmap</span>
+  </div>
+
+  <h2 class="sec-title">5. Future Improvements</h2>
+  <table>
+    <thead>
+      <tr><th>Enhancement</th><th>Expected Benefit</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Mobile App for Parents (Flutter / React Native)</strong></td><td>Dedicated iOS/Android app consuming existing JSON APIs for instant push notifications on attendance, mess updates, and fees.</td></tr>
+      <tr><td><strong>SMS &amp; WhatsApp Alert Integration</strong></td><td>Automated reminders to parents when a student is marked absent, a fee challan nears its due date, or a hostel notice is posted.</td></tr>
+      <tr><td><strong>Online Fee Payment Gateway</strong></td><td>Direct integration with JazzCash, EasyPaisa, and 1Link/bank cards to automate paid receipt generation.</td></tr>
+      <tr><td><strong>Biometric / QR Hostel Roll Call</strong></td><td>Fast morning and 9:00 PM night roll calls synced automatically to the <code>attendance</code> table and Warden dashboard.</td></tr>
+      <tr><td><strong>Digital Gradebook &amp; Report Cards</strong></td><td>Term-wise exam marks entry for teachers with auto-generated downloadable PDF report cards for parents.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-title">Conclusion</h2>
+  <p>The <strong>Oakwood Boarding Institute Management System</strong> successfully transforms all 16 lab tasks from Web Technologies into a single cohesive, secure, and modern production web application. From responsive HTML5/CSS3 layouts and JavaScript interactivity to PHP/MySQL CRUD workflows, PDF homework uploads, AJAX updates, and REST JSON APIs, every requirement is integrated and hosted live.</p>
+
+  <h2 class="sec-title">Final Submission Checklist</h2>
+  <ul class="checklist">
+    <li><span class="check-box">&#9745;</span> <strong>GitHub Repository Link:</strong> <a href="https://github.com/fahadfullstack-ui/oakwood_boarding" target="_blank">https://github.com/fahadfullstack-ui/oakwood_boarding</a></li>
+    <li><span class="check-box">&#9745;</span> <strong>Live Hosted Website Link:</strong> <a href="https://oakwood-boarding.infinityfree.me/" target="_blank">https://oakwood-boarding.infinityfree.me/</a></li>
+    <li><span class="check-box">&#9745;</span> <strong>Database SQL File:</strong> <code>oakwood_boarding.sql</code> (11 tables, foreign keys, realistic seed data)</li>
+    <li><span class="check-box">&#9745;</span> <strong>ER Diagram:</strong> Vector diagram included on Page 2 &amp; inside <code>docs/ER_DIAGRAM.md</code></li>
+    <li><span class="check-box">&#9745;</span> <strong>5-Page Project Report:</strong> Introduction, ER Diagram, Tools Used, Screenshots &amp; Future Improvements</li>
+    <li><span class="check-box">&#9745;</span> <strong>Complete Lab Manual (Labs 01&ndash;16):</strong> <code>docs/LAB_MANUAL.html</code> with code, outputs &amp; Viva Q&amp;A</li>
+  </ul>
+
+  <div class="meta-grid" style="margin-top:16px;margin-bottom:0;">
+    <div><strong>Demo Password (All Roles):</strong> <code>oakwood123</code></div>
+    <div><strong>Warden:</strong> <code>warden@oakwood.edu.pk</code></div>
+    <div><strong>Teacher:</strong> <code>teacher@oakwood.edu.pk</code></div>
+    <div><strong>Parent / Student:</strong> <code>parent@oakwood.edu.pk</code> / <code>OAK-2026-001</code></div>
+  </div>
+
+  <div class="page-footer">
+    <span>Oakwood Boarding Institute &bull; Project Report</span>
+    <span>Page 5 of 5</span>
+  </div>
+</section>
+
+</body>
+</html>

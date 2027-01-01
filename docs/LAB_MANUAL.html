@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Technologies Lab Manual (Labs 01–16) — Oakwood Boarding Institute</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b192c;
+      --gold: #c5a059;
+      --gold-soft: #faf5ea;
+      --bg: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 0 40px;
+      background: var(--bg);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--text);
+      font-size: 9.8pt;
+      line-height: 1.5;
+    }
+    .print-bar {
+      width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 9.2pt;
+    }
+    .print-bar button {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sheet {
+      width: 210mm;
+      margin: 0 auto 16px;
+      background: #fff;
+      padding: 16mm 16mm 14mm;
+      box-shadow: 0 10px 28px rgba(11, 25, 44, 0.12);
+      border-radius: 4px;
+      page-break-after: always;
+    }
+    .sheet:last-of-type { page-break-after: auto; }
+    .cover {
+      text-align: center;
+      background: linear-gradient(155deg, #07111e, #0b192c 60%, #153156);
+      color: #fff;
+      padding: 46px 32px;
+      border-radius: 12px;
+      border-bottom: 5px solid var(--gold);
+      margin-bottom: 24px;
+    }
+    .cover h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #fff;
+      font-size: 27pt;
+      margin: 12px 0 8px;
+      line-height: 1.15;
+    }
+    .eyebrow {
+      font-size: 8.5pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .lab-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border-left: 5px solid var(--gold);
+      margin-bottom: 12px;
+    }
+    .lab-head h2 {
+      margin: 0;
+      font-size: 13pt;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #fff;
+    }
+    .lab-head span {
+      font-size: 7.8pt;
+      color: var(--gold);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    h3 {
+      font-size: 10pt;
+      color: var(--navy);
+      margin: 12px 0 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 7.8pt;
+      padding: 10px 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      line-height: 1.42;
+      margin: 6px 0 10px;
+      border-left: 3px solid var(--gold);
+    }
+    .result-box {
+      border: 1px dashed #94a3b8;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 8.6pt;
+      color: #334155;
+      margin: 6px 0 10px;
+    }
+    .result-box strong { color: var(--navy); }
+    .result-box a { color: #0b4a8b; }
+    .viva-box {
+      background: var(--gold-soft);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 8.8pt;
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5pt;
+      margin: 6px 0 10px;
+    }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--navy); color: #fff; font-size: 7.8pt; text-transform: uppercase; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .meta-table td:first-child { font-weight: 700; color: var(--navy); width: 28%; background: #f8fafc; }
+    ul.compact, ol.compact { margin: 4px 0 8px; padding-left: 18px; }
+    ul.compact li, ol.compact li { margin-bottom: 2px; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-bar { display: none; }
+      .sheet { box-shadow: none; margin: 0; width: 210mm; padding: 14mm; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="print-bar">
+  <span><strong>Web Technologies Lab Manual (Labs 01&ndash;16)</strong> &mdash; Oakwood Boarding Institute</span>
+  <button onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<!-- ======================= COVER PAGE ======================= -->
+<section class="sheet">
+  <div class="cover">
+    <div class="eyebrow">Government College Women University, Faisalabad</div>
+    <h1>Web Technologies<br>Project-Based Lab Manual</h1>
+    <p style="font-size:12pt;color:#e2e8f0;margin:8px 0 4px;">Main Project: <strong>&ldquo;Oakwood Boarding Institute Management System&rdquo;</strong></p>
+    <p style="font-size:9.5pt;color:var(--gold);margin:0;">BS IT &mdash; 5th Semester &bull; Class Instructor: Malaika Faryad</p>
+  </div>
+
+  <table class="meta-table">
+    <tr><td>Live Hosted Website</td><td><a href="https://oakwood-boarding.infinityfree.me/" target="_blank">https://oakwood-boarding.infinityfree.me/</a></td></tr>
+    <tr><td>GitHub Repository</td><td><a href="https://github.com/fahadfullstack-ui/oakwood_boarding" target="_blank">https://github.com/fahadfullstack-ui/oakwood_boarding</a></td></tr>
+    <tr><td>Database SQL File</td><td><code>oakwood_boarding.sql</code> (11 normalized tables)</td></tr>
+    <tr><td>Student Name</td><td>[Enter Student Name]</td></tr>
+    <tr><td>Roll Number</td><td>[Enter Roll Number]</td></tr>
+    <tr><td>Tools Used</td><td>VS Code, WAMP/XAMPP (Apache, MySQL, PHP 8.2), Bootstrap 5, Chrome, Git &amp; GitHub</td></tr>
+  </table>
+
+  <h3>Demo Login Credentials (For Practical &amp; Viva)</h3>
+  <table>
+    <thead><tr><th>Role</th><th>Email / Roll No</th><th>Password</th><th>Dashboard URL</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Warden (Admin)</strong></td><td><code>warden@oakwood.edu.pk</code></td><td><code>oakwood123</code></td><td><code>/admin/index.php</code></td></tr>
+      <tr><td><strong>Teacher (Faculty)</strong></td><td><code>teacher@oakwood.edu.pk</code></td><td><code>oakwood123</code></td><td><code>/teacher/upload.php</code></td></tr>
+      <tr><td><strong>Parent</strong></td><td><code>parent@oakwood.edu.pk</code></td><td><code>oakwood123</code></td><td><code>/parent_dashboard.php</code></td></tr>
+      <tr><td><strong>Student</strong></td><td><code>OAK-2026-001</code></td><td><code>oakwood123</code></td><td><code>/student_dashboard.php</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3>Lab Index (Labs 01&ndash;16)</h3>
+  <table>
+    <thead><tr><th>Lab</th><th>Topic</th><th>Main Project File(s)</th></tr></thead>
+    <tbody>
+      <tr><td>01</td><td>HTML5 Structure &amp; Semantic Tags</td><td><code>index.php</code>, <code>about.php</code>, <code>includes/header.php</code>, <code>footer.php</code></td></tr>
+      <tr><td>02</td><td>HTML5 Forms &amp; Media</td><td><code>admission.php</code></td></tr>
+      <tr><td>03</td><td>CSS3 Fundamentals &amp; Box Model</td><td><code>assets/css/style.css</code>, <code>index.php</code></td></tr>
+      <tr><td>04</td><td>Advanced CSS &mdash; Flexbox, Grid &amp; Responsive</td><td><code>mess_menu.php</code>, <code>about.php</code>, <code>assets/css/style.css</code></td></tr>
+      <tr><td>05</td><td>CSS Framework &mdash; Bootstrap 5</td><td><code>index.php</code>, <code>login.php</code></td></tr>
+      <tr><td>06</td><td>JavaScript Basics &mdash; DOM &amp; Events</td><td><code>assets/js/script.js</code>, <code>admission.php</code>, <code>mess_menu.php</code></td></tr>
+      <tr><td>07</td><td>JavaScript Advanced &mdash; Validation &amp; LocalStorage</td><td><code>assets/js/script.js</code>, <code>admission.php</code></td></tr>
+      <tr><td>08</td><td>Introduction to PHP &amp; XAMPP/WAMP</td><td><code>info.php</code>, <code>includes/header.php</code>, <code>admission.php</code></td></tr>
+      <tr><td>09</td><td>PHP + MySQL Database Connectivity</td><td><code>oakwood_boarding.sql</code>, <code>includes/db.php</code>, <code>admission.php</code></td></tr>
+      <tr><td>10</td><td>CRUD Operations &mdash; Warden Admin Panel</td><td><code>admin/rooms.php</code>, <code>view_students.php</code>, <code>update_delete.php</code></td></tr>
+      <tr><td>11</td><td>Session Management &amp; Authentication</td><td><code>login.php</code>, <code>logout.php</code>, <code>includes/auth_check.php</code></td></tr>
+      <tr><td>12</td><td>File Upload &amp; Homework Submission</td><td><code>teacher/upload.php</code>, <code>student/list.php</code>, <code>student/submit.php</code></td></tr>
+      <tr><td>13</td><td>AJAX &amp; JSON &mdash; No Page Reload</td><td><code>parent_dashboard.php</code>, <code>api/get_mess.php</code>, <code>get_attendance.php</code></td></tr>
+      <tr><td>14</td><td>REST API &amp; Final Integration</td><td><code>api/get_notices.php</code>, <code>api/get_fees.php</code></td></tr>
+      <tr><td>15&ndash;16</td><td>Final Project, Security &amp; Deployment</td><td>Prepared Statements, <code>e()</code>, <code>password_hash()</code>, InfinityFree, GitHub</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================= LAB 01 & 02 ======================= -->
+<section class="sheet">
+  <div class="lab-head"><h2>LAB 01: HTML5 Structure &amp; Semantic Tags</h2><span>Deliverable: 3 Linked Pages</span></div>
+  <p><strong>Objective:</strong> Create the basic structure of the Oakwood Boarding Institute portal with semantic tags, navigation bar, logo, tagline &ldquo;Home Away From Home&rdquo;, 3 hostel names, and the Daily Routine table.</p>
+  <h3>Project Code Excerpt (<code>includes/header.php</code> &amp; <code>index.php</code>)</h3>
+<pre>&lt;header class="site-header sticky-top"&gt;
+  &lt;nav class="navbar navbar-expand-lg navbar-dark container py-2"&gt;
+    &lt;a class="navbar-brand" href="index.php"&gt;
+      &lt;img src="assets/images/logo.svg" alt="Oakwood Logo" width="40" height="40"&gt;
+      &lt;span class="brand-title"&gt;Oakwood Boarding&lt;/span&gt;
+      &lt;small class="brand-tagline"&gt;Home Away From Home&lt;/small&gt;
+    &lt;/a&gt;
+    &lt;ul class="navbar-nav ms-auto"&gt;
+      &lt;li&gt;&lt;a class="nav-link" href="index.php"&gt;Home&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="nav-link" href="about.php"&gt;About Hostel Life&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="nav-link" href="mess_menu.php"&gt;Mess Menu&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a class="nav-link" href="admission.php"&gt;Admissions&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;section&gt; &lt;!-- 3 Hostels List + Daily Routine Table (6am–9pm) --&gt; &lt;/section&gt;
+&lt;/main&gt;</pre>
+  <div class="result-box"><strong>Live Result Screenshot:</strong><br><img src="screenshots/home.png" alt="Home Portal" style="width:100%;border-radius:6px;margin-top:6px;border:1px solid #cbd5e1;"></div>
+  <div class="viva-box">
+    <strong>Viva Q: Difference between <code>&lt;div&gt;</code> and semantic tags? What is HTML5?</strong><br>
+    A <code>&lt;div&gt;</code> is a generic container with no meaning for browsers or screen readers. Semantic tags (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>) clearly describe the content&rsquo;s purpose. <strong>HTML5</strong> is the latest standard adding semantic elements, native audio/video, form validation, and mobile responsiveness.
+  </div>
+
+  <div class="lab-head" style="margin-top:20px;"><h2>LAB 02: HTML5 Forms &amp; Media</h2><span>Deliverable: Validated Admission Form</span></div>
+  <p><strong>Objective:</strong> Build the Boarding Admission Form with HTML5 validation (age 8&ndash;18, Pakistani phone pattern <code>^03[0-9]{9}$</code>, class dropdown 5th&ndash;10th, hostel radio buttons, medical history textarea, password), embedded video, and Google Map iframe of Murree.</p>
+  <h3>Project Code Excerpt (<code>admission.php</code>)</h3>
+<pre>&lt;input type="number" id="age" name="age" min="8" max="18" required&gt;
+&lt;select id="classApplying" name="class_applying" required&gt;
+  &lt;option value="5th"&gt;5th&lt;/option&gt; ... &lt;option value="10th"&gt;10th&lt;/option&gt;
+&lt;/select&gt;
+&lt;input type="radio" name="hostel_preference" value="Hostel A" checked&gt; Hostel A
+&lt;input type="radio" name="hostel_preference" value="Hostel B"&gt; Hostel B
+&lt;input type="tel" name="parent_phone" pattern="^03[0-9]{9}$" placeholder="03001234567" required&gt;
+&lt;video controls preload="metadata" poster="assets/images/hostel.jpg"&gt;
+  &lt;source src="assets/media/day-in-boarding-school.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+&lt;iframe src="https://maps.google.com/maps?q=Murree,Pakistan&amp;output=embed" loading="lazy"&gt;&lt;/iframe&gt;</pre>
+  <div class="result-box"><strong>Live Result Screenshot:</strong><br><img src="screenshots/admission.png" alt="Admission Form" style="width:100%;border-radius:6px;margin-top:6px;border:1px solid #cbd5e1;"></div>
+</section>
+
+<!-- ======================= LAB 03 & 04 ======================= -->
+<section class="sheet">
+  <div class="lab-head"><h2>LAB 03: CSS3 Fundamentals &mdash; Selectors &amp; Box Model</h2><span>Deliverable: Styled Home Page</span></div>
+  <p><strong>Objective:</strong> Link external stylesheet, style horizontal navigation with hover effect, apply CSS Box Model (<code>border</code>, <code>padding</code>, <code>margin</code>) to room cards, and apply school colors (Navy Blue <code>#0B192C</code> &amp; Gold <code>#C5A059</code>) with Google Fonts.</p>
+  <h3>Project Code Excerpt (<code>assets/css/style.css</code>)</h3>
+<pre>:root {
+  --oak-navy: #0b192c;
+  --oak-gold: #c5a059;
+}
+.room-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-top: 3px solid var(--oak-navy);
+  border-radius: 14px;
+  padding: 22px;     /* Box Model: padding */
+  margin: 4px 0;     /* Box Model: margin  */
+  box-shadow: 0 1px 3px rgba(11, 25, 44, 0.05);
+}
+.room-card:hover { border-top-color: var(--oak-gold); transform: translateY(-4px); }</pre>
+  <div class="result-box"><strong>Live Result Screenshot:</strong> Capture the <strong>Featured Hostel Rooms</strong> section on <a href="https://oakwood-boarding.infinityfree.me/index.php" target="_blank">https://oakwood-boarding.infinityfree.me/index.php</a> showing Room 101/102/201/202 Box Model cards.</div>
+
+  <div class="lab-head" style="margin-top:20px;"><h2>LAB 04: Advanced CSS &mdash; Flexbox, Grid &amp; Responsive Design</h2><span>7-Col &rarr; 1-Col Mobile</span></div>
+  <p><strong>Objective:</strong> Build the 7-column Weekly Mess Menu using CSS Grid (converting to 1 column on mobile via media queries) and responsive Hostel Facility cards using Flexbox.</p>
+  <h3>Project Code Excerpt (<code>assets/css/style.css</code>)</h3>
+<pre>.mess-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.9rem;
+}
+@media (max-width: 767.98px) {
+  .mess-grid { grid-template-columns: 1fr; }
+}
+.facility-flex { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.facility-card { flex: 1 1 calc(33.333% - 1rem); min-width: 260px; }</pre>
+  <div class="result-box"><strong>Live Result Screenshots (Desktop 7-Col &amp; Mobile 1-Col):</strong><div style="display:flex;gap:8px;margin-top:6px;align-items:flex-start;"><img src="screenshots/mess_desktop.png" alt="Mess Menu Desktop" style="width:74%;border-radius:6px;border:1px solid #cbd5e1;"><img src="screenshots/mess_mobile.png" alt="Mess Menu Mobile" style="width:24%;border-radius:6px;border:1px solid #cbd5e1;"></div></div>
+  <div class="viva-box">
+    <strong>Viva Q: Flexbox vs CSS Grid?</strong><br>
+    <strong>Flexbox</strong> is one-dimensional (arranges items in a row OR column, ideal for navbars and wrapping cards). <strong>CSS Grid</strong> is two-dimensional (rows AND columns simultaneously, ideal for the 7-column Weekly Mess Menu).
+  </div>
+</section>
+
+<!-- ======================= LAB 05, 06 & 07 ======================= -->
+<section class="sheet">
+  <div class="lab-head"><h2>LAB 05: CSS Framework &mdash; Bootstrap 5</h2><span>Deliverable: Bootstrap Portal</span></div>
+  <p><strong>Objective:</strong> Rebuild the Home page with Bootstrap 5 Navbar, 3-slide Carousel (hostel, classroom, playground), Cards, Footer, responsive Parent Login form (<code>form-control</code>, <code>btn</code>), and Alerts for &ldquo;Fees Due &mdash; Last Date 30th Oct&rdquo; and &ldquo;Room Full&rdquo;.</p>
+  <div class="result-box"><strong>Live Result Screenshot (Bootstrap Portal &amp; Split Login):</strong><div style="display:flex;gap:8px;margin-top:6px;"><img src="screenshots/about.png" alt="About Hostel Life" style="width:49%;border-radius:6px;border:1px solid #cbd5e1;"><img src="screenshots/login.png" alt="Portal Login" style="width:49%;border-radius:6px;border:1px solid #cbd5e1;"></div></div>
+
+  <div class="lab-head" style="margin-top:16px;"><h2>LAB 06: JavaScript Basics &mdash; DOM &amp; Events</h2><span>File: assets/js/script.js</span></div>
+  <p><strong>Objective:</strong> (1) Show &ldquo;Room 101 &mdash; 1 seat left&rdquo; when Hostel A is selected, (2) live 200-character counter for motivation textarea, (3) &ldquo;Check Today&rsquo;s Mess Menu&rdquo; button using <code>Date()</code>.</p>
+<pre>if (selected.value === 'Hostel A') {
+  roomStatusBox.innerHTML = 'Room 101 &mdash; &lt;strong&gt;1 seat left&lt;/strong&gt; (Room 102 is Full).';
+}
+whyTextarea.addEventListener('input', () =&gt; {
+  charCounter.textContent = `${whyTextarea.value.length} / 200 characters`;
+});
+todayMessBtn.addEventListener('click', () =&gt; {
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const todayName = days[new Date().getDay()];
+  const menu = WEEKLY_MESS[todayName];
+});</pre>
+
+  <div class="lab-head" style="margin-top:16px;"><h2>LAB 07: JavaScript Advanced &mdash; Validation &amp; LocalStorage</h2><span>Roll No + Fees Calculator</span></div>
+  <p><strong>Objective:</strong> Custom Roll No validation (<code>OAK-2026-001</code>) &amp; email check, dynamic Fees Calculator (Tuition + Hostel + Mess), and saving submitted admissions into browser <code>localStorage</code> displayed in a table below the form.</p>
+<pre>const rollPattern = /^OAK-\d{4}-\d{3}$/;
+const total = TUITION_BY_CLASS[cls] + HOSTEL_FEE[hostel] + 3000;
+const records = JSON.parse(localStorage.getItem('oakwood_admissions') || '[]');
+records.push({ rollNo, studentName, classApplying, hostel, parentEmail });
+localStorage.setItem('oakwood_admissions', JSON.stringify(records));</pre>
+  <div class="viva-box">
+    <strong>Viva Q: LocalStorage vs SessionStorage?</strong><br>
+    <strong>LocalStorage</strong> persists in the browser even after closing the tab/browser until manually cleared. <strong>SessionStorage</strong> lasts only for the active browser tab session.
+  </div>
+</section>
+
+<!-- ======================= LAB 08, 09 & 10 ======================= -->
+<section class="sheet">
+  <div class="lab-head"><h2>LAB 08: Introduction to PHP &amp; XAMPP/WAMP</h2><span>Files: info.php, header/footer</span></div>
+  <p><strong>Objective:</strong> Configure Apache/PHP, verify with <code>info.php</code> (<code>phpinfo()</code>), convert <code>admission.html</code> to <code>admission.php</code> handling POST requests, and reuse layout via <code>require_once</code> / <code>include()</code>.</p>
+<pre>&lt;?php
+// info.php
+phpinfo();
+// admission.php POST feedback
+$success_msg = 'Welcome to Oakwood, ' . $student_name . '! Your Hostel: ' . $hostel_pref;
+?&gt;</pre>
+
+  <div class="lab-head" style="margin-top:16px;"><h2>LAB 09: PHP + MySQL Database Connectivity</h2><span>File: oakwood_boarding.sql</span></div>
+  <p><strong>Objective:</strong> Create normalized <code>oakwood_boarding</code> database with 11 relational tables (<code>hostels</code>, <code>rooms</code>, <code>staff_users</code>, <code>students</code>, <code>parents</code>, <code>fees</code>, <code>mess_menu</code>, <code>homework</code>, <code>submissions</code>, <code>attendance</code>, <code>notices</code>) and insert admission records securely via MySQLi prepared statements.</p>
+<pre>$conn = new mysqli($db_host, $db_user, $db_pass, $db_name);
+$conn-&gt;set_charset('utf8mb4');
+$stmt = $conn-&gt;prepare('INSERT INTO students (name, age, class, roll_no, hostel_no, room_no, parent_email, password_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+$stmt-&gt;bind_param('sissssss', $student_name, $age, $class_applying, $roll_no, $hostel_pref, $room_placeholder, $parent_email, $password_hash);
+$stmt-&gt;execute();</pre>
+
+  <div class="lab-head" style="margin-top:16px;"><h2>LAB 10: CRUD Operations &mdash; Warden Admin Panel</h2><span>Full Room &amp; Student CRUD</span></div>
+  <p><strong>Objective:</strong> Build Warden panel with CREATE room &amp; allocate student (<code>admin/rooms.php</code>), READ students (<code>admin/view_students.php</code>), UPDATE room &amp; DELETE student (<code>admin/update_delete.php</code>), and disable allocation when <code>occupied &gt;= capacity</code> (<strong>Room Full</strong>).</p>
+<pre>if ((int) $room['occupied'] &gt;= (int) $room['capacity']) {
+    $error_msg = 'Room Full! Allocation disabled.';
+} else {
+    $ostmt = $conn-&gt;prepare('UPDATE rooms SET occupied = occupied + 1 WHERE id = ? AND occupied &lt; capacity');
+    $ostmt-&gt;bind_param('i', $room_id);
+    $ostmt-&gt;execute();
+}</pre>
+  <div class="result-box"><strong>Live Result Screenshot:</strong> Sign in as Warden (<code>warden@oakwood.edu.pk</code>) and capture <a href="https://oakwood-boarding.infinityfree.me/admin/rooms.php" target="_blank">/admin/rooms.php</a> showing Room 102 disabled as <strong>ROOM FULL</strong> and <a href="https://oakwood-boarding.infinityfree.me/admin/view_students.php" target="_blank">/admin/view_students.php</a>.</div>
+</section>
+
+<!-- ======================= LAB 11, 12 & 13 ======================= -->
+<section class="sheet">
+  <div class="lab-head"><h2>LAB 11: Session Management &amp; Authentication</h2><span>3-Way (+ Teacher) Login</span></div>
+  <p><strong>Objective:</strong> Implement <code>login.php</code> checking Student, Parent, Warden &amp; Teacher roles, storing <code>$_SESSION['role']</code> and <code>$_SESSION['user_id']</code>, protecting dashboards via <code>includes/auth_check.php</code>, and logging out via <code>session_destroy()</code>.</p>
+<pre>if ($user &amp;&amp; password_verify($password, $user['password_hash'])) {
+    session_regenerate_id(true);
+    $_SESSION['user_id'] = (int) $user['id'];
+    $_SESSION['role'] = $selected_role;
+    header('Location: ' . base_url($redirect));
+    exit;
+}</pre>
+  <div class="viva-box">
+    <strong>Viva Q: How to handle 3 roles with Session? Session vs Cookie vs LocalStorage?</strong><br>
+    Store <code>$_SESSION['role']</code> on login and pass allowed roles to <code>require_login(['warden'])</code> on every protected page. <strong>Sessions</strong> live on the server (most secure for auth); <strong>Cookies</strong> are tiny browser key-values sent with requests; <strong>LocalStorage</strong> holds larger client-side data permanently until cleared.
+  </div>
+
+  <div class="lab-head" style="margin-top:16px;"><h2>LAB 12: File Upload &amp; Homework Submission</h2><span>PDF Only &lt; 2MB</span></div>
+  <p><strong>Objective:</strong> Teachers upload homework PDFs via <code>enctype="multipart/form-data"</code> (<code>teacher/upload.php</code>). Students view homework (<code>student/list.php</code>) and submit PDF solutions saved in <code>/homework_submissions/</code> and logged in <code>submissions</code> (<code>student/submit.php</code>).</p>
+<pre>$ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+if ($ext !== 'pdf') { $error_msg = 'Only PDF files are allowed.'; }
+elseif ($file['size'] &gt; 2 * 1024 * 1024) { $error_msg = 'File size must be less than 2MB.'; }
+else {
+    move_uploaded_file($file['tmp_name'], $target_dir . $safe_name);
+}</pre>
+
+  <div class="lab-head" style="margin-top:16px;"><h2>LAB 13: AJAX &amp; JSON &mdash; No Page Reload</h2><span>Parent Portal &amp; Mess Menu</span></div>
+  <p><strong>Objective:</strong> Fetch child attendance in Parent Portal (<code>api/get_attendance.php</code>) and day-wise mess menu (<code>api/get_mess.php</code>) asynchronously using JS <code>fetch()</code> without reloading the page.</p>
+<pre>const res = await fetch(`${BASE}/api/get_mess.php?day=${encodeURIComponent(day)}`);
+const data = await res.json();
+ajaxMessResult.innerHTML = data.menu.breakfast + ' | ' + data.menu.lunch + ' | ' + data.menu.dinner;</pre>
+  <div class="viva-box">
+    <strong>Viva Q: What is AJAX and why use it for Parent Portal?</strong><br>
+    AJAX exchanges JSON data with the server in the background and updates only part of the DOM. Parents can switch children or view fees/attendance instantly without full page reloads or losing scroll position.
+  </div>
+</section>
+
+<!-- ======================= LAB 14, 15-16 & CHECKLIST ======================= -->
+<section class="sheet">
+  <div class="lab-head"><h2>LAB 14: REST API &amp; Final Integration</h2><span>JSON Notice &amp; Fees APIs</span></div>
+  <p><strong>Objective:</strong> Create <code>api/get_notices.php</code> and <code>api/get_fees.php</code> returning structured JSON, consume notices on the Home page Notice Board via <code>fetch()</code>, and integrate all modules end-to-end.</p>
+<pre>header('Content-Type: application/json; charset=utf-8');
+$rows = $conn-&gt;query('SELECT id, title, category, message, created_at FROM notices ORDER BY id DESC LIMIT 10')-&gt;fetch_all(MYSQLI_ASSOC);
+echo json_encode(['success' =&gt; true, 'count' =&gt; count($rows), 'notices' =&gt; $rows]);</pre>
+  <div class="result-box"><strong>Live API Endpoints:</strong>
+    <a href="https://oakwood-boarding.infinityfree.me/api/get_notices.php" target="_blank">/api/get_notices.php</a> &bull;
+    <a href="https://oakwood-boarding.infinityfree.me/api/get_fees.php?student_id=1" target="_blank">/api/get_fees.php?student_id=1</a> &bull;
+    <a href="https://oakwood-boarding.infinityfree.me/api/get_mess.php?day=Monday" target="_blank">/api/get_mess.php?day=Monday</a> &bull;
+    <a href="https://oakwood-boarding.infinityfree.me/api/get_attendance.php?student_id=1" target="_blank">/api/get_attendance.php?student_id=1</a>
+  </div>
+
+  <div class="lab-head" style="margin-top:16px;"><h2>LAB 15 &amp; 16: Final Project, Security &amp; Deployment</h2><span>Live on InfinityFree &amp; GitHub</span></div>
+  <ul class="compact">
+    <li><strong>SQL Injection Prevention:</strong> MySQLi Prepared Statements used across all forms, CRUD actions, and APIs.</li>
+    <li><strong>XSS Protection:</strong> Central <code>e()</code> helper wraps <code>htmlspecialchars(..., ENT_QUOTES, 'UTF-8')</code> on all dynamic output.</li>
+    <li><strong>Password Hashing:</strong> All 4 roles use <code>password_hash($pw, PASSWORD_BCRYPT)</code> and <code>password_verify()</code>.</li>
+    <li><strong>Bonus Production Modules:</strong> Added <code>admin/staff.php</code> (add/remove teachers &amp; wardens), <code>admin/notices.php</code> (live notices CRUD), and <code>admin/attendance.php</code> (daily register).</li>
+    <li><strong>Deployment:</strong> Live at <a href="https://oakwood-boarding.infinityfree.me/" target="_blank">https://oakwood-boarding.infinityfree.me/</a> and version-controlled at <a href="https://github.com/fahadfullstack-ui/oakwood_boarding" target="_blank">https://github.com/fahadfullstack-ui/oakwood_boarding</a>.</li>
+  </ul>
+
+  <h3>Final Submission Checklist</h3>
+  <table>
+    <thead><tr><th style="width:8%;">Status</th><th>Deliverable</th><th>Location / Link</th></tr></thead>
+    <tbody>
+      <tr><td>&#9745;</td><td><strong>GitHub Repository Link</strong></td><td><a href="https://github.com/fahadfullstack-ui/oakwood_boarding" target="_blank">github.com/fahadfullstack-ui/oakwood_boarding</a></td></tr>
+      <tr><td>&#9745;</td><td><strong>Live Hosted Website Link</strong></td><td><a href="https://oakwood-boarding.infinityfree.me/" target="_blank">https://oakwood-boarding.infinityfree.me/</a></td></tr>
+      <tr><td>&#9745;</td><td><strong>Database SQL File</strong></td><td><code>oakwood_boarding.sql</code> (11 tables + seed data)</td></tr>
+      <tr><td>&#9745;</td><td><strong>ER Diagram</strong></td><td><code>docs/ER_DIAGRAM.md</code> &amp; <code>docs/PROJECT_REPORT_5_PAGES.html</code></td></tr>
+      <tr><td>&#9745;</td><td><strong>5-Page Project Report</strong></td><td><code>docs/PROJECT_REPORT_5_PAGES.html</code> (Print / Save as PDF)</td></tr>
+      <tr><td>&#9745;</td><td><strong>Complete Lab Manual (Labs 01&ndash;16)</strong></td><td><code>docs/LAB_MANUAL.html</code> (Print / Save as PDF)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</body>
+</html>

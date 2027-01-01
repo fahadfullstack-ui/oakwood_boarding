@@ -119,11 +119,10 @@ erDiagram
 
 ## Final Submission Checklist
 
-- [x] Working Website (All modules built & verified locally on WAMP)
+- [x] Working Website (Live: https://oakwood-boarding.infinityfree.me/)
+- [x] GitHub Repository Link (https://github.com/fahadfullstack-ui/oakwood_boarding)
 - [x] Database SQL file (`oakwood_boarding.sql` with 11 normalized tables + realistic seed data)
 - [x] ER Diagram (all tables & foreign key relationships documented above)
 - [x] `README.md` with setup instructions, API endpoints, and demo credentials
-- [ ] GitHub Repository Link (add after pushing to your GitHub account)
-- [ ] Live Hosted Website Link (add after deploying to InfinityFree / PHP+MySQL host)
-- [ ] Final Lab Manual DOCX/PDF with live code & browser screenshots + Viva Q&A
-- [ ] 5-Page Project Report (Intro, ER Diagram, Tools Used, Screenshots, Future Improvements)
+- [x] Final Lab Manual (`docs/LAB_MANUAL.html` — print/save as PDF via Chrome)
+- [x] 5-Page Project Report (`docs/PROJECT_REPORT_5_PAGES.html` — print/save as PDF via Chrome)
